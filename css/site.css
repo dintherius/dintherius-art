@@ -3,7 +3,8 @@
   --ink: #1c1c1c;
   --muted: #5e5e5a;
   --line: #d8d8d3;
-  --mark: #35597a;
+  --mark-ink: #4a4a47;
+  --mark: #7a5348;
   --page: 1680px;
   --measure: 38rem;
   --hero: min(100%, calc(100vh - 12rem));
@@ -71,11 +72,11 @@ main { flex: 1; }
 }
 
 .wordmark {
-  color: inherit;
+  color: var(--mark-ink);
   text-decoration: none;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  font-size: 0.78rem;
 }
 
 .wordmark .mark { color: var(--mark); }
@@ -126,6 +127,7 @@ main { flex: 1; }
   display: block;
   width: 100%;
   height: auto;
+  object-fit: contain;
   background: #fff;
 }
 

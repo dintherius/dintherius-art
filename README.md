@@ -26,7 +26,7 @@ The homepage shows the work with `featured: true`. If more than one is featured,
 
 `paper` is left empty. The work page shows a paper line only when `paper` on that work, or on `EDITION`, is a non-empty string. Do not invent a paper name.
 
-Images currently used: `images/mondrian-models-01.jpg` through `images/mondrian-models-07.jpg`. Replace the file and keep the name, or change `image` in `works.js`.
+Images currently used: `images/mondrian-models-01.jpg` through `images/mondrian-models-07.jpg`. Replace the file and keep the name, or change `image` in `works.js`. Show the file in full. Do not crop its outer edge.
 
 These jpgs are temporary colour fields, not the prints. Regenerate them with:
 
