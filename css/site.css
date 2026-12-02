@@ -5,10 +5,7 @@
   --line: #d8d8d3;
   --mark-ink: #6a6a6a;
   --mark: #1a1a1a;
-  --page: 1680px;
   --measure: 38rem;
-  --hero: min(100%, calc(100vh - 12rem));
-  --work-image: min(100%, calc(100vh - 20.25rem));
 }
 
 * { box-sizing: border-box; }
@@ -53,9 +50,9 @@ img { max-width: 100%; height: auto; }
 .skip:focus { top: 1rem; }
 
 .wrap {
-  width: min(var(--page), 100%);
+  width: 100%;
   margin: 0 auto;
-  padding: 1.5rem clamp(1.25rem, 4vw, 4.5rem) 3.5rem;
+  padding: 1.5rem clamp(1.5rem, 6vw, 8rem) 3.5rem;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -98,13 +95,13 @@ main { flex: 1; }
 }
 
 .feature {
-  width: var(--hero);
-  margin: clamp(1.75rem, 4vh, 3rem) auto 0;
+  width: 100%;
+  margin: clamp(1.75rem, 4vh, 3rem) 0 0;
 }
 
 .sheet {
-  width: var(--work-image);
-  margin: 0.85rem auto 0;
+  width: 100%;
+  margin: 0.85rem 0 0;
 }
 
 .feature-link,
@@ -206,8 +203,7 @@ main { flex: 1; }
 .works-page .note { margin-top: 1rem; }
 
 .back {
-  width: var(--work-image);
-  margin: clamp(1.5rem, 3vh, 2.25rem) auto 0;
+  margin: clamp(1.5rem, 3vh, 2.25rem) 0 0;
 }
 
 .back a { text-decoration: none; color: var(--muted); }
@@ -347,10 +343,6 @@ button:hover { background: #000; }
 
 @media (max-width: 720px) {
   .gallery { grid-template-columns: 1fr; }
-
-  .feature,
-  .sheet,
-  .back { width: 100%; }
 
   .feature-meta { flex-wrap: wrap; }
 }
