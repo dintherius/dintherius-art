@@ -14,7 +14,7 @@
      If several are featured, the latest date is used.
      If none are featured, the latest date is used.
    - placeholder: true while the image is a temporary colour field
-   - paper: optional. Shown only when this, or EDITION.paper, is non-empty.
+   - paper: optional override of the shared brand. Empty or omitted uses EDITION.paper.
    - text: optional sentence. Empty or omitted means it is not shown.
    - status: optional, for example "Reserved". Empty or omitted means it is not shown.
 
@@ -27,7 +27,7 @@ window.EDITION = {
   dimensions: "approx. 60 × 60 cm, with a white border",
   edition: "Edition of 12 + 1 AP",
   signed: "Signed and numbered",
-  paper: "",
+  paper: "Hahnemühle",
   certificate: "Each print is issued with a certificate of authenticity.",
   availability: "One impression is made first. Further impressions on request."
 };

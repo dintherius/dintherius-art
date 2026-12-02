@@ -3,8 +3,8 @@
   --ink: #1c1c1c;
   --muted: #5e5e5a;
   --line: #d8d8d3;
-  --mark-ink: #4a4a47;
-  --mark: #7a5348;
+  --mark-ink: #6a6a6a;
+  --mark: #1a1a1a;
   --page: 1680px;
   --measure: 38rem;
   --hero: min(100%, calc(100vh - 12rem));
