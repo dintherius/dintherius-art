@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Tijdelijke kleurvlakken voor Mondrian Models 1–7.
+"""Temporary colour fields for the current print images.
 
-Geen afbeelding van de prenten. Elk bestand heeft dezelfde opzet
-(witte rand, vlak, kleiner vlak in het midden) zodat het als
-placeholder leesbaar blijft. Vervang de jpg's als de foto's er zijn.
+Not pictures of the prints. Each file uses the same layout
+(white border, field, smaller field in the centre) so it stays
+obviously temporary. Replace the jpgs when the photographs exist.
 """
 
 from pathlib import Path
@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "images"
 
-# (bestandsnummer, veld, accent) — palet: geel, oranje, paars, blauw, rood, zwart
+# (filename number, field, accent) — yellow, orange, purple, blue, red, black
 PAIRS = [
     ("01", (240, 196, 0), (22, 22, 22)),
     ("02", (242, 101, 34), (22, 22, 22)),

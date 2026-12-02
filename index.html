@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
-  <title>Mondrian Models — dintherius</title>
+  <title>Dintherius</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Mondrian Models: zeven geometrisch-figuratieve archival art prints van Jos van Dinther. Kleine oplage, gesigneerd en genummerd.">
-  <meta name="theme-color" content="#f4f4f2">
+  <meta name="description" content="Dintherius. Limited-edition prints.">
+  <meta name="theme-color" content="#f3f3f1">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,35 +13,29 @@
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-  <a class="skip" href="#inhoud">Naar de inhoud</a>
+  <a class="skip" href="#content">Skip to content</a>
   <div class="wrap">
     <header class="site-header">
-      <a class="wordmark" href="index.html">dintherius</a>
-      <nav class="nav" aria-label="Hoofdmenu">
-        <a href="index.html" aria-current="page">Werken</a>
-        <a href="over.html">Over</a>
+      <a class="wordmark" href="index.html"><span class="mark">D</span>inth<span class="mark">e</span>ri<span class="mark">u</span><span class="mark">s</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="works.html">Works</a>
+        <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
       </nav>
     </header>
 
-    <main id="inhoud" class="home">
-      <h1>Mondrian Models</h1>
-      <p class="lede">Zeven geometrisch-figuratieve prenten.</p>
-      <!-- Deze regel wordt bij het laden overschreven vanuit js/works.js. -->
-      <p class="edition-line" id="edition-line">Archival art print, ca. 60 × 60 cm, met witte rand. Gesigneerd en genummerd. Oplage max. 12 + 1 AP.</p>
-      <p class="note" id="placeholder-note">De afbeeldingen zijn tijdelijke kleurvlakken en tonen de werken niet. Foto's van de prenten volgen.</p>
+    <main id="content" class="home">
       <noscript>
-        <p class="note">De galerij heeft JavaScript nodig. De werken staan in js/works.js.</p>
+        <p class="note">This page uses a small script to show the work.</p>
       </noscript>
-      <ul class="gallery" id="gallery"></ul>
+      <article id="featured"></article>
     </main>
 
     <footer class="site-footer">
-      <p>© Jos van Dinther</p>
-      <p><a href="https://josvandinther.nl" target="_blank" rel="noopener noreferrer">josvandinther.nl</a></p>
+      <p>© Dintherius</p>
     </footer>
   </div>
   <script src="js/works.js"></script>
-  <script src="js/gallery.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

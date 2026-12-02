@@ -1,68 +1,72 @@
 # dintherius.art
 
-Eerste versie van de site voor de prenten van Jos van Dinther (dintherius), serie Mondrian Models.
+Site for limited-edition prints by Dintherius.
 
-Statische HTML, dezelfde aanpak als de schrijverssite: Cloudflare Workers met static assets via Wrangler. Geen GitHub Pages. Geen framework.
+Static HTML and CSS, with a small script that reads the works from one file. Published as Cloudflare Workers static assets via Wrangler. Not GitHub Pages.
 
-## Lokaal bekijken
+## Preview locally
 
-Vanuit deze map:
+From this directory:
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Open daarna http://localhost:8080
+Open http://localhost:8080
 
-`index.html` direct openen in de browser werkt ook. De galerij, de werkpagina en de keuzelijst op het contactformulier gebruiken een klein script (`js/works.js`).
+Opening `index.html` directly in the browser also works.
 
-## Werken aanpassen
+## Editing works
 
-Alle werken en de gedeelde gegevens (formaat, oplage) staan in [`js/works.js`](js/works.js). De galerij, `werk.html` en het veld “Werk” op het contactformulier lezen dat bestand.
+All works, and the shared print details, live in [`js/works.js`](js/works.js). The homepage, the works index, each work page, and the Work field on the contact form read that file.
 
-Afbeeldingen: `images/mondrian-models-01.jpg` t/m `images/mondrian-models-07.jpg`. Vervang het bestand en laat de naam gelijk, of pas `image` in `works.js` aan.
+To add a work, append an object to `WORKS`. It does not have to belong to any existing group. Give it an `id`, `title`, `image`, and `date`. The works index lists works newest first.
 
-De huidige jpg’s zijn tijdelijke kleurvlakken, geen weergave van de prenten. Ze zijn opnieuw te maken met:
+The homepage shows the work with `featured: true`. If more than one is featured, the latest date is used. If none is featured, the latest date is used.
+
+`paper` is left empty. The work page shows a paper line only when `paper` on that work, or on `EDITION`, is a non-empty string. Do not invent a paper name.
+
+Images currently used: `images/mondrian-models-01.jpg` through `images/mondrian-models-07.jpg`. Replace the file and keep the name, or change `image` in `works.js`.
+
+These jpgs are temporary colour fields, not the prints. Regenerate them with:
 
 ```bash
 python3 scripts/make-placeholders.py
 ```
 
-Zet `placeholder: false` zodra een echte foto staat. De regel “Tijdelijke afbeelding” verdwijnt dan van dat werk. Als geen enkel werk meer een placeholder is, verdwijnt ook de opmerking op de homepage.
+Set `placeholder: false` once a real photograph is in place. The note about the temporary image then disappears from that work.
 
-De pagina’s Over en Contact zijn gewone HTML: [`over.html`](over.html) en [`contact.html`](contact.html). De alinea op Over met formaat en oplage wordt bij het laden gevuld vanuit `EDITION` in `works.js`. De overige zinnen op Over pas je in de HTML aan.
+About and contact are ordinary HTML: [`about.html`](about.html) and [`contact.html`](contact.html).
 
-## Contactformulier
+## Contact form
 
-Het formulier volgt het patroon van de schrijverssite (Formspree, of een vergelijkbare dienst), maar is nog niet gekoppeld. Het endpoint van josvandinther.nl wordt hier niet gebruikt.
+The form is set up for [Formspree](https://formspree.io), or a similar service, and is not connected yet.
 
-1. Maak een formulier aan op [formspree.io](https://formspree.io).
+1. Create a form on Formspree.
 2. Open `contact.html`.
-3. Vervang `https://formspree.io/f/REPLACE_ME` door je eigen adres, bijvoorbeeld `https://formspree.io/f/abcdwxyz`.
+3. Replace `https://formspree.io/f/REPLACE_ME` with your own address, for example `https://formspree.io/f/abcdwxyz`.
 
-Velden die meegaan: `name`, `email`, `werk` (optioneel), `message`. Het onderwerp staat in het verborgen veld `_subject`.
+Fields sent: `name`, `email`, `work` (optional), `message`. The subject is the hidden field `_subject`.
 
-Zolang `REPLACE_ME` in het adres staat, verstuurt de site niets. De bezoeker ziet dan een korte melding en kan ook via [josvandinther.nl](https://josvandinther.nl) schrijven.
+While `REPLACE_ME` is in the address, nothing is sent. The page says the form is not yet active.
 
-Formspree toont na een geslaagde verzending een eigen bedankpagina. Wil je op de site blijven, voeg dan in het formulier een verborgen veld toe met een absoluut adres op het eigen domein:
+After a real submission, Formspree shows its own thank-you page. To stay on this site, add a hidden field with an absolute URL on the site’s domain:
 
 ```html
-<input type="hidden" name="_next" value="https://dintherius.art/bedankt.html">
+<input type="hidden" name="_next" value="https://dintherius.art/thanks.html">
 ```
 
-Die pagina bestaat nog niet; maak hem pas aan als het formulier gekoppeld is.
+That page does not exist yet. Add it when the form is connected.
 
-## Publiceren op Cloudflare
+## Publish on Cloudflare
 
-Niet via GitHub Pages. Zelfde patroon als de schrijverssite.
-
-Eenmalig, op een machine met het Cloudflare-account:
+Not GitHub Pages. On a machine signed in to the Cloudflare account:
 
 ```bash
 npx wrangler login
 npx wrangler deploy
 ```
 
-`wrangler.jsonc` zet de projectnaam op `dintherius-art` en publiceert deze map als static assets (`"assets": { "directory": "." }`).
+`wrangler.jsonc` names the project `dintherius-art` and publishes this directory as static assets (`"assets": { "directory": "." }`).
 
-Het domein dintherius.art koppelt u daarna zelf in het Cloudflare-dashboard, onder het project dintherius-art, bij Custom domains. Deze repository koppelt het domein niet.
+This repository does not attach a custom domain.

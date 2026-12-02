@@ -1,95 +1,70 @@
 (function () {
   var root = document.getElementById("work");
-  if (!root || !window.WORKS) return;
+  if (!root || !window.workById) return;
 
-  var edition = window.EDITION || {};
   var params = new URLSearchParams(window.location.search);
-  var raw = params.get("id") || "";
-  var id = raw.length === 1 ? "0" + raw : raw;
-  var work = window.WORKS.find(function (item) {
-    return item.id === id || item.id === raw;
-  });
+  var work = window.workById(params.get("id") || "");
 
   if (!work) {
-    document.title = "Werk niet gevonden — dintherius";
+    document.title = "Work not found — Dintherius";
     var missing = document.createElement("p");
     missing.className = "lede";
-    missing.textContent = "Dit werk staat niet op de site.";
+    missing.textContent = "This work is not on the site.";
     root.appendChild(missing);
     return;
   }
 
-  document.title = work.title + " — dintherius";
+  document.title = work.title + " — Dintherius";
 
-  var layout = document.createElement("div");
-  layout.className = "work-layout";
+  var sheet = document.createElement("div");
+  sheet.className = "sheet";
 
   var figure = document.createElement("figure");
   var img = document.createElement("img");
   img.src = work.image;
   img.width = 1600;
   img.height = 1600;
-  img.alt = work.placeholder ? "Tijdelijk kleurvlak voor " + work.title : work.title;
+  img.alt = work.placeholder ? "Temporary colour field for " + work.title : work.title;
   img.decoding = "async";
   figure.appendChild(img);
 
   if (work.placeholder) {
     var caption = document.createElement("figcaption");
-    caption.textContent = "Tijdelijke afbeelding. De foto van de prent volgt.";
+    caption.textContent = "Temporary image. A photograph of the print will follow.";
     figure.appendChild(caption);
   }
 
-  var copy = document.createElement("div");
-  copy.className = "work-copy";
-
   var heading = document.createElement("h1");
   heading.textContent = work.title;
-  copy.appendChild(heading);
 
-  if (work.status) {
-    var status = document.createElement("p");
-    status.className = "work-status";
-    status.textContent = work.status;
-    copy.appendChild(status);
+  var facts = document.createElement("div");
+  facts.className = "facts";
+
+  function line(className, text) {
+    if (!text) return;
+    var paragraph = document.createElement("p");
+    paragraph.className = className;
+    paragraph.textContent = text;
+    facts.appendChild(paragraph);
   }
 
-  var specs = document.createElement("dl");
-  specs.className = "specs";
+  if (work.status) line("status", work.status);
+  line("fact", window.workField(work, "dimensions"));
+  line("fact", window.workField(work, "paper"));
+  line("fact", window.workField(work, "edition"));
+  line("fact", window.workField(work, "signed"));
+  if (work.text) line("fact text", work.text);
+  line("quiet", window.workField(work, "certificate"));
+  line("quieter", window.workField(work, "availability"));
 
-  [
-    ["Medium", work.medium || edition.medium],
-    ["Formaat", work.format || edition.format],
-    ["Oplage", work.edition || edition.edition],
-    ["Signatuur", work.signed || edition.signed]
-  ].forEach(function (row) {
-    var term = document.createElement("dt");
-    term.textContent = row[0];
-    var detail = document.createElement("dd");
-    detail.textContent = row[1] || "";
-    specs.appendChild(term);
-    specs.appendChild(detail);
-  });
-  copy.appendChild(specs);
+  var enquire = document.createElement("a");
+  enquire.className = "enquire";
+  enquire.href = "contact.html?work=" + encodeURIComponent(work.id) + "#enquiry";
+  enquire.textContent = "Enquire, purchase or commission";
 
-  if (work.text) {
-    var text = document.createElement("p");
-    text.className = "work-text";
-    text.textContent = work.text;
-    copy.appendChild(text);
-  }
-
-  var availability = document.createElement("p");
-  availability.className = "availability";
-  availability.textContent = work.availability || edition.availability || "";
-  copy.appendChild(availability);
-
-  var inquire = document.createElement("a");
-  inquire.className = "inquire";
-  inquire.href = "contact.html?werk=" + encodeURIComponent(work.id) + "#formulier";
-  inquire.textContent = "Informeer of reserveer";
-  copy.appendChild(inquire);
-
-  layout.appendChild(figure);
-  layout.appendChild(copy);
-  root.appendChild(layout);
+  sheet.appendChild(figure);
+  sheet.appendChild(heading);
+  sheet.appendChild(facts);
+  sheet.appendChild(enquire);
+  root.appendChild(sheet);
 })();
