@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact — dintherius</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vraag, reservering of aankoop van een prent uit Mondrian Models. Geen winkelwagen.">
+  <meta name="theme-color" content="#f4f4f2">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#inhoud">Naar de inhoud</a>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="wordmark" href="index.html">dintherius</a>
+      <nav class="nav" aria-label="Hoofdmenu">
+        <a href="index.html">Werken</a>
+        <a href="over.html">Over</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </header>
+
+    <main id="inhoud" class="text-page">
+      <h1>Contact</h1>
+      <div class="prose">
+        <p>
+          Voor een vraag, een reservering of de aankoop van een prent. Er is geen winkelwagen; elk verzoek loopt via dit formulier.
+        </p>
+        <p>
+          U kunt ook schrijven via <a href="https://josvandinther.nl" target="_blank" rel="noopener noreferrer">josvandinther.nl</a>.
+        </p>
+      </div>
+
+      <!--
+        FORMSPREE
+        Vervang de action hieronder door een eigen adres, bijvoorbeeld:
+        https://formspree.io/f/abcdwxyz
+        Zolang de URL "REPLACE_ME" bevat, verstuurt het formulier niets.
+        Velden: name, email, werk, message.
+        Zie README.md.
+      -->
+      <form id="formulier" class="form" action="https://formspree.io/f/REPLACE_ME" method="POST" accept-charset="UTF-8">
+        <input type="hidden" name="_subject" value="Vraag via dintherius.art">
+
+        <div class="field">
+          <label for="name">Naam</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="werk">Werk</label>
+          <select id="werk" name="werk">
+            <option value="">Geen specifiek werk</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Bericht</label>
+          <textarea id="message" name="message" rows="6" required></textarea>
+        </div>
+
+        <button type="submit">Verstuur</button>
+        <p id="form-status" class="form-status" role="status"></p>
+      </form>
+    </main>
+
+    <footer class="site-footer">
+      <p>© Jos van Dinther</p>
+      <p><a href="https://josvandinther.nl" target="_blank" rel="noopener noreferrer">josvandinther.nl</a></p>
+    </footer>
+  </div>
+  <script src="js/works.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>
