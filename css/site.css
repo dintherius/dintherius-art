@@ -4,7 +4,6 @@
   --muted: #5e5e5a;
   --line: #d8d8d3;
   --mark-ink: #6a6a6a;
-  --mark: #1a1a1a;
   --measure: 38rem;
 }
 
@@ -76,7 +75,14 @@ main { flex: 1; }
   font-size: 0.78rem;
 }
 
-.wordmark .mark { color: var(--mark); }
+.wordmark img {
+  display: block;
+  height: 2rem;
+  width: auto;
+  border: 0;
+}
+
+.home .site-header { align-items: center; }
 
 .nav {
   display: flex;
@@ -104,8 +110,8 @@ main { flex: 1; }
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: calc(100vh - 11.5rem);
-  max-height: calc(100svh - 11.5rem);
+  max-height: calc(100vh - 12.75rem);
+  max-height: calc(100svh - 12.75rem);
 }
 
 .sheet {
