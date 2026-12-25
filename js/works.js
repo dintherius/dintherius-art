@@ -13,7 +13,9 @@
    - featured: true for the work on the homepage.
      If several are featured, the latest date is used.
      If none are featured, the latest date is used.
-   - placeholder: true while the image is a temporary colour field
+   - slug: file name of the static page, works/SLUG.html
+   - placeholder: true while the image is a temporary sheet
+   - inSitu: optional second image path. Omitted means nothing is shown.
    - paper: optional override of the shared brand. Empty or omitted uses EDITION.paper.
    - text: optional sentence. Empty or omitted means it is not shown.
    - status: optional, for example "Reserved". Empty or omitted means it is not shown.
@@ -35,6 +37,7 @@ window.EDITION = {
 window.WORKS = [
   {
     id: "01",
+    slug: "mondrian-models-i",
     title: "Mondrian Models I",
     image: "images/mondrian-models-01.jpg",
     date: "2026-01-01",
@@ -42,6 +45,7 @@ window.WORKS = [
   },
   {
     id: "02",
+    slug: "mondrian-models-ii",
     title: "Mondrian Models II",
     image: "images/mondrian-models-02.jpg",
     date: "2026-02-01",
@@ -49,6 +53,7 @@ window.WORKS = [
   },
   {
     id: "03",
+    slug: "mondrian-models-iii",
     title: "Mondrian Models III",
     image: "images/mondrian-models-03.jpg",
     date: "2026-03-01",
@@ -56,6 +61,7 @@ window.WORKS = [
   },
   {
     id: "04",
+    slug: "mondrian-models-iv",
     title: "Mondrian Models IV",
     image: "images/mondrian-models-04.jpg",
     date: "2026-04-01",
@@ -63,6 +69,7 @@ window.WORKS = [
   },
   {
     id: "05",
+    slug: "mondrian-models-v",
     title: "Mondrian Models V",
     image: "images/mondrian-models-05.jpg",
     date: "2026-05-01",
@@ -70,6 +77,7 @@ window.WORKS = [
   },
   {
     id: "06",
+    slug: "mondrian-models-vi",
     title: "Mondrian Models VI",
     image: "images/mondrian-models-06.jpg",
     date: "2026-06-01",
@@ -77,6 +85,7 @@ window.WORKS = [
   },
   {
     id: "07",
+    slug: "mondrian-models-vii",
     title: "Mondrian Models VII",
     image: "images/mondrian-models-07.jpg",
     date: "2026-07-01",

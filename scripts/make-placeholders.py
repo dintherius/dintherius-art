@@ -1,51 +1,54 @@
 #!/usr/bin/env python3
-"""Temporary colour fields for the current print images.
-
-Not pictures of the prints. Each file uses the same layout
-(white border, field, smaller field in the centre) so it stays
-obviously temporary. Replace the jpgs when the photographs exist.
-"""
+"""Quiet archival placeholders. No outer border: real photographs bring their own."""
 
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "images"
+FONT = "/usr/share/fonts/truetype/macos/Inter-Regular.ttf"
 
-# (filename number, field, accent) — yellow, orange, purple, blue, red, black
-PAIRS = [
-    ("01", (240, 196, 0), (22, 22, 22)),
-    ("02", (242, 101, 34), (22, 22, 22)),
-    ("03", (108, 59, 181), (240, 196, 0)),
-    ("04", (31, 78, 174), (22, 22, 22)),
-    ("05", (210, 31, 45), (240, 196, 0)),
-    ("06", (22, 22, 22), (240, 196, 0)),
-    ("07", (31, 78, 174), (210, 31, 45)),
+TITLES = [
+    ("01", "MONDRIAN MODELS I"),
+    ("02", "MONDRIAN MODELS II"),
+    ("03", "MONDRIAN MODELS III"),
+    ("04", "MONDRIAN MODELS IV"),
+    ("05", "MONDRIAN MODELS V"),
+    ("06", "MONDRIAN MODELS VI"),
+    ("07", "MONDRIAN MODELS VII"),
 ]
 
 SIZE = 1600
-MARGIN = 176
+PAPER = (246, 245, 240)
+HAIRLINE = (214, 211, 204)
+INK = (138, 138, 132)
+
+
+def tracked(draw, text, font, y, fill, tracking):
+    widths = [draw.textlength(ch, font=font) for ch in text]
+    total = sum(widths) + tracking * (len(text) - 1)
+    x = (SIZE - total) / 2
+    for ch, width in zip(text, widths):
+        draw.text((x, y), ch, font=font, fill=fill)
+        x += width + tracking
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    inner = SIZE - 2 * MARGIN
-    accent = int(inner * 0.28)
+    title_font = ImageFont.truetype(FONT, 28)
+    note_font = ImageFont.truetype(FONT, 22)
+    inset = 72
 
-    for name, field, mark in PAIRS:
-        image = Image.new("RGB", (SIZE, SIZE), (255, 255, 255))
+    for number, title in TITLES:
+        image = Image.new("RGB", (SIZE, SIZE), PAPER)
         draw = ImageDraw.Draw(image)
-        draw.rectangle(
-            (MARGIN, MARGIN, SIZE - MARGIN - 1, SIZE - MARGIN - 1),
-            fill=field,
-        )
-        x0 = (SIZE - accent) // 2
-        y0 = (SIZE - accent) // 2
-        draw.rectangle((x0, y0, x0 + accent, y0 + accent), fill=mark)
-        path = OUT / f"mondrian-models-{name}.jpg"
-        image.save(path, quality=92, subsampling=0, optimize=True)
-        print(path.relative_to(ROOT), path.stat().st_size)
+        draw.rectangle((inset, inset, SIZE - inset - 1, SIZE - inset - 1), outline=HAIRLINE, width=1)
+        tracked(draw, title, title_font, 760, INK, 8)
+        tracked(draw, "Photograph forthcoming", note_font, 812, INK, 3)
+        path = OUT / f"mondrian-models-{number}.jpg"
+        image.save(path, quality=90, subsampling=0, optimize=True)
+        print(path.relative_to(ROOT))
 
 
 if __name__ == "__main__":

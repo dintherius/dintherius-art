@@ -26,18 +26,22 @@
     return "index.html?id=" + encodeURIComponent(item.id);
   }
 
+  function workHref(item) {
+    return "works/" + item.slug + ".html";
+  }
+
   var feature = document.createElement("div");
   feature.className = "feature";
 
   var link = document.createElement("a");
-  link.className = "feature-link";
-  link.href = "work.html?id=" + encodeURIComponent(work.id);
+  link.className = "feature-link" + (work.placeholder ? "" : " is-photo");
+  link.href = workHref(work);
 
   var img = document.createElement("img");
   img.src = work.image;
   img.width = 1600;
   img.height = 1600;
-  img.alt = work.placeholder ? "Temporary colour field for " + work.title : work.title;
+  img.alt = work.placeholder ? work.title + " — photograph forthcoming" : work.title;
   img.decoding = "async";
   link.appendChild(img);
 
@@ -46,7 +50,7 @@
 
   var heading = document.createElement("h1");
   var titleLink = document.createElement("a");
-  titleLink.href = link.href;
+  titleLink.href = workHref(work);
   titleLink.textContent = work.title;
   heading.appendChild(titleLink);
 
@@ -58,6 +62,7 @@
     previous.className = "more";
     previous.href = landingHref(newer);
     previous.textContent = "Previous work";
+    previous.setAttribute("data-step", "prev");
     nav.appendChild(previous);
   }
 
@@ -72,6 +77,7 @@
     next.className = "more";
     next.href = landingHref(older);
     next.textContent = "Next work";
+    next.setAttribute("data-step", "next");
     nav.appendChild(next);
   }
 
@@ -83,7 +89,7 @@
   if (work.placeholder) {
     var note = document.createElement("p");
     note.className = "note";
-    note.textContent = "Temporary image. A photograph of the print will follow.";
+    note.textContent = "Photograph forthcoming.";
     feature.appendChild(note);
   }
 

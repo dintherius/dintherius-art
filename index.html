@@ -5,14 +5,28 @@
   <title>Dintherius</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Dintherius. Limited-edition prints.">
-  <meta name="theme-color" content="#f3f3f1">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://dintherius.art/">
+  <meta property="og:title" content="Dintherius">
+  <meta property="og:description" content="Dintherius. Limited-edition prints.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dintherius.art/">
+  <meta property="og:image" content="https://dintherius.art/images/mondrian-models-07.jpg">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f6f4">
+  <link rel="icon" href="/favicon-d.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {"@type": "Person", "name": "Dintherius", "url": "https://dintherius.art/", "jobTitle": "Artist"},
+      {"@type": "WebSite", "name": "Dintherius", "url": "https://dintherius.art/"}
+    ]
+  }
+  </script>
 </head>
-<body>
+<body class="home">
   <a class="skip" href="#content">Skip to content</a>
   <div class="wrap">
     <header class="site-header">
@@ -24,18 +38,27 @@
       </nav>
     </header>
 
-    <main id="content" class="home">
+    <main id="content">
       <noscript>
-        <p class="note">This page uses a small script to show the work.</p>
+        <p class="note">This page uses a small script to show the work. <a href="works.html">All works</a></p>
       </noscript>
       <article id="featured"></article>
     </main>
 
     <footer class="site-footer">
-      <p>© Dintherius</p>
+      <a class="footer-mark" href="index.html">
+        <img src="images/dintherius-wordmark.svg" alt="" width="3975" height="588">
+        <span>© Dintherius</span>
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="works.html">Works</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
     </footer>
   </div>
   <script src="js/works.js"></script>
   <script src="js/home.js"></script>
+  <script src="js/keys.js"></script>
 </body>
 </html>
