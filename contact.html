@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact — Dintherius</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="For an enquiry, a purchase, or a commission.">
+  <link rel="canonical" href="https://dintherius.art/contact.html">
+  <meta property="og:title" content="Contact — Dintherius">
+  <meta property="og:description" content="For an enquiry, a purchase, or a commission.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dintherius.art/contact.html">
+  <meta property="og:image" content="https://dintherius.art/images/dintherius-wordmark.svg">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f6f4">
+  <link rel="icon" href="/favicon-d.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="wordmark" href="index.html">Dintherius</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="works.html">Works</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </header>
+
+    <main id="content" class="text-page">
+      <div class="measure">
+        <h1>Contact</h1>
+        <div class="prose">
+          <p>For an enquiry, a purchase, or a commission.</p>
+        </div>
+
+        <!--
+          FORMSPREE
+          Replace the action below with your own address, for example:
+          https://formspree.io/f/abcdwxyz
+          While the URL contains REPLACE_ME, the form sends nothing.
+          Fields: name, email, work, message.
+          See README.md.
+        -->
+        <form id="enquiry" class="form" action="https://formspree.io/f/REPLACE_ME" method="POST" accept-charset="UTF-8">
+          <input type="hidden" name="_subject" value="Enquiry via dintherius.art">
+
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="work">Work</label>
+            <select id="work" name="work">
+              <option value="">No specific work</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+          </div>
+
+          <button type="submit">Send</button>
+          <p id="form-status" class="form-status" role="status"></p>
+        </form>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-mark" href="index.html">
+        <img src="images/dintherius-wordmark.svg" alt="" width="3975" height="588">
+        <span>© Dintherius</span>
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="works.html">Works</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="js/works.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>
