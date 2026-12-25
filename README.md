@@ -48,7 +48,7 @@ Set `placeholder: false` once a real photograph is in place, then run the build 
 
 ## About
 
-Replace the sentence in [`about.html`](about.html) when the statement is ready.
+[`about.html`](about.html) holds the artist statement. There is no portrait.
 
 ## Contact form
 
